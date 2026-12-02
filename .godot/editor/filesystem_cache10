@@ -1,0 +1,6 @@
+78098b89c88a74ebe8c20117b8754620
+::res://::1796214091
+dron.gd::GDScript::2790053432615524273::1796214069::0::1::::<>CharacterBody2D<><>0<>0<><>::
+esclusa.gd::GDScript::1692787045588963007::1796214069::0::1::::<>Node2D<><>0<>0<><>::
+esclusa.tscn::PackedScene::9184148860259086458::1796214069::0::1::::<><><>0<>0<><>::uid://yd87ql7uqoh0::::res://esclusa.gd<>uid://bdc6mx1npky7h::::res://jugador.gd<>uid://bf0r1i5skb57r::::res://dron.gd
+jugador.gd::GDScript::2603020875231032455::1796214069::0::1::::<>CharacterBody2D<><>0<>0<><>::
