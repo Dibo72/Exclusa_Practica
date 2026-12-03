@@ -18,6 +18,10 @@ config/name="UT3.2 - La esclusa (práctica)"
 run/main_scene="res://esclusa.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 
+[autoload]
+
+Global="*uid://cppulrlrci614"
+
 [display]
 
 window/size/viewport_width=920

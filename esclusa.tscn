@@ -23,7 +23,7 @@ size = Vector2(20, 108)
 size = Vector2(20, 124)
 
 [sub_resource type="RectangleShape2D" id="Obstaculo"]
-size = Vector2(156, 22)
+size = Vector2(389, 19)
 
 [sub_resource type="RectangleShape2D" id="Puerta"]
 size = Vector2(20, 96)
@@ -43,8 +43,17 @@ size = Vector2(25, 36)
 [sub_resource type="RectangleShape2D" id="Dron"]
 size = Vector2(28, 24)
 
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_6u4tv"]
+points = PackedVector2Array(-250, -100, -250, 100, 0, 0)
+
 [sub_resource type="RectangleShape2D" id="Jugador"]
-size = Vector2(28, 28)
+size = Vector2(17, 17)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6u4tv"]
+size = Vector2(24, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hh15x"]
+size = Vector2(279, 28)
 
 [node name="Esclusa" type="Node2D" unique_id=1924400356]
 script = ExtResource("1")
@@ -67,6 +76,7 @@ collision_mask = 0
 shape = SubResource("Norte")
 
 [node name="Dibujo" type="Polygon2D" parent="Norte" unique_id=1085489535]
+z_index = 1
 color = Color(0.31, 0.43, 0.55, 1)
 polygon = PackedVector2Array(-428, -7, 428, -7, 428, 7, -428, 7)
 
@@ -78,6 +88,7 @@ collision_mask = 0
 shape = SubResource("Sur")
 
 [node name="Dibujo" type="Polygon2D" parent="Sur" unique_id=953981307]
+z_index = 1
 color = Color(0.31, 0.43, 0.55, 1)
 polygon = PackedVector2Array(-428, -7, 428, -7, 428, 7, -428, 7)
 
@@ -104,7 +115,7 @@ color = Color(0.31, 0.43, 0.55, 1)
 polygon = PackedVector2Array(-7, -164, 7, -164, 7, 164, -7, 164)
 
 [node name="MuroNorte" type="StaticBody2D" parent="." unique_id=2017067901]
-position = Vector2(650, 198)
+position = Vector2(650, 294)
 collision_mask = 0
 
 [node name="Forma" type="CollisionShape2D" parent="MuroNorte" unique_id=151811198]
@@ -127,17 +138,22 @@ polygon = PackedVector2Array(-10, -62, 10, -62, 10, 62, -10, 62)
 
 [node name="Obstaculo" type="StaticBody2D" parent="." unique_id=2020694800]
 position = Vector2(328, 290)
-collision_mask = 0
+collision_layer = 3
+collision_mask = 3
 
 [node name="Forma" type="CollisionShape2D" parent="Obstaculo" unique_id=1733091628]
+position = Vector2(116.5, 0.5)
 shape = SubResource("Obstaculo")
 
 [node name="Dibujo" type="Polygon2D" parent="Obstaculo" unique_id=1269462446]
+z_index = 1
+position = Vector2(116.5, 0)
+scale = Vector2(2.4935896, 1)
 color = Color(0.31, 0.43, 0.55, 1)
-polygon = PackedVector2Array(-78, -11, 78, -11, 78, 11, -78, 11)
+polygon = PackedVector2Array(-78, -11, 78, -11, 78, 11, 3.5014954, 11, -78, 11)
 
 [node name="Puerta" type="StaticBody2D" parent="." unique_id=633283240]
-position = Vector2(650, 300)
+position = Vector2(650, 199)
 collision_mask = 0
 
 [node name="Forma" type="CollisionShape2D" parent="Puerta" unique_id=1774291226]
@@ -148,7 +164,7 @@ color = Color(0.95, 0.48, 0.35, 1)
 polygon = PackedVector2Array(-10, -48, 10, -48, 10, 48, -10, 48)
 
 [node name="Sensor" type="Area2D" parent="." unique_id=1410757941]
-position = Vector2(525, 300)
+position = Vector2(545, 392)
 collision_layer = 0
 collision_mask = 2
 
@@ -172,7 +188,7 @@ color = Color(0.15, 0.49, 0.38, 1)
 polygon = PackedVector2Array(-57.5, -49, 57.5, -49, 57.5, 49, -57.5, 49)
 
 [node name="BateriaA" type="Area2D" parent="." unique_id=958769108]
-position = Vector2(190, 210)
+position = Vector2(388, 257)
 collision_layer = 0
 collision_mask = 2
 
@@ -180,11 +196,12 @@ collision_mask = 2
 shape = SubResource("BateriaA")
 
 [node name="Dibujo" type="Polygon2D" parent="BateriaA" unique_id=6133605]
+z_index = 1
 color = Color(0.99, 0.76, 0.29, 1)
 polygon = PackedVector2Array(-12.5, -18, 12.5, -18, 12.5, 18, -12.5, 18)
 
 [node name="BateriaB" type="Area2D" parent="." unique_id=1806013795]
-position = Vector2(420, 404)
+position = Vector2(438, 192)
 collision_layer = 0
 collision_mask = 2
 
@@ -192,12 +209,16 @@ collision_mask = 2
 shape = SubResource("BateriaB")
 
 [node name="Dibujo" type="Polygon2D" parent="BateriaB" unique_id=1038207073]
+light_mask = 3
+visibility_layer = 3
+z_index = 1
 color = Color(0.99, 0.76, 0.29, 1)
 polygon = PackedVector2Array(-12.5, -18, 12.5, -18, 12.5, 18, -12.5, 18)
 
 [node name="Dron" type="CharacterBody2D" parent="." unique_id=1771910073]
 position = Vector2(525, 174)
 collision_layer = 4
+collision_mask = 4
 script = ExtResource("3")
 
 [node name="Forma" type="CollisionShape2D" parent="Dron" unique_id=101584414]
@@ -207,53 +228,226 @@ shape = SubResource("Dron")
 color = Color(0.92, 0.53, 0.75, 1)
 polygon = PackedVector2Array(-14, -12, 14, -12, 14, 12, -14, 12)
 
+[node name="Vision" type="Area2D" parent="Dron" unique_id=1254182530]
+collision_layer = 7
+collision_mask = 7
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Dron/Vision" unique_id=1685751258]
+shape = SubResource("ConvexPolygonShape2D_6u4tv")
+
+[node name="Polygon2D" type="Polygon2D" parent="Dron/Vision" unique_id=551316688]
+light_mask = 0
+visibility_layer = 2
+polygon = PackedVector2Array(-250, -100, -250, 100, -77.92557, 31.170212, 0, 0)
+
 [node name="Jugador" type="CharacterBody2D" parent="." unique_id=263229404]
 position = Vector2(105, 338)
-collision_layer = 2
+collision_layer = 3
 script = ExtResource("2")
 
 [node name="Forma" type="CollisionShape2D" parent="Jugador" unique_id=723240161]
+position = Vector2(-5.5, -5.5)
 shape = SubResource("Jugador")
 
 [node name="Dibujo" type="Polygon2D" parent="Jugador" unique_id=1826988912]
+z_index = 1
+position = Vector2(-5.5, -5.5)
+scale = Vector2(0.60714287, 0.60714287)
 color = Color(0.55, 0.9, 1, 1)
 polygon = PackedVector2Array(-14, -14, 14, -14, 14, 14, -14, 14)
 
 [node name="Titulo" type="Label" parent="." unique_id=1684216046]
+z_index = 2
 offset_left = 28.0
 offset_top = 14.0
 theme_override_font_sizes/font_size = 30
 text = "La esclusa"
 
 [node name="Instrucciones" type="Label" parent="." unique_id=2023531758]
+z_index = 2
 offset_left = 28.0
 offset_top = 58.0
 theme_override_font_sizes/font_size = 16
 text = "Recoge las dos baterías y cruza la esclusa. Flechas para moverte, R para reiniciar."
 
 [node name="Marcador" type="Label" parent="." unique_id=1900007361]
+z_index = 2
 offset_left = 28.0
 offset_top = 91.0
 theme_override_font_sizes/font_size = 19
 text = "Baterías 0/2     ·     Activaciones 0"
 
 [node name="RotuloSensor" type="Label" parent="." unique_id=613750148]
+z_index = 2
 offset_left = 487.0
 offset_top = 331.0
 theme_override_font_sizes/font_size = 16
 text = "SENSOR"
 
 [node name="RotuloSalida" type="Label" parent="." unique_id=658867733]
+z_index = 2
 offset_left = 767.0
 offset_top = 278.0
 theme_override_font_sizes/font_size = 16
 text = "SALIDA"
 
 [node name="Estado" type="Label" parent="." unique_id=211384329]
+z_index = 2
 offset_left = 32.0
 offset_top = 487.0
 theme_override_font_sizes/font_size = 18
 text = "La puerta está cerrada."
 
+[node name="Obstaculo2" type="StaticBody2D" parent="." unique_id=893435333]
+position = Vector2(309, 191)
+collision_mask = 0
+
+[node name="Dibujo" type="Polygon2D" parent="Obstaculo2" unique_id=1568052467]
+position = Vector2(1.1444092e-05, -2.861023e-06)
+scale = Vector2(0.15384628, 1.4545467)
+color = Color(0.31, 0.43, 0.55, 1)
+polygon = PackedVector2Array(-78, -11, 78, -11, 78, 11, 0, 11, -78, 11, -77.99999, -0.07937622)
+
+[node name="Forma" type="CollisionShape2D" parent="Obstaculo2" unique_id=1387097992]
+light_mask = 3
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_6u4tv")
+
+[node name="Area2D" type="Area2D" parent="Obstaculo2" unique_id=904293285]
+collision_layer = 0
+collision_mask = 2
+
+[node name="Salvado" type="CollisionShape2D" parent="Obstaculo2/Area2D" unique_id=2077492062]
+position = Vector2(-129.5, -0.5)
+shape = SubResource("RectangleShape2D_hh15x")
+
+[node name="ColorRect" type="ColorRect" parent="Obstaculo2/Area2D" unique_id=357566779]
+offset_left = -263.0
+offset_top = -14.0
+offset_right = -12.0
+offset_bottom = 14.0
+color = Color(0.101960786, 0.16078432, 0.23137255, 1)
+
+[node name="Obstaculo3" type="StaticBody2D" parent="." unique_id=1717090481]
+position = Vector2(420, 264)
+collision_mask = 0
+
+[node name="Dibujo" type="Polygon2D" parent="Obstaculo3" unique_id=377748558]
+position = Vector2(1.1444092e-05, 1.0000005)
+scale = Vector2(0.15384628, 1.2727267)
+color = Color(0.31, 0.43, 0.55, 1)
+polygon = PackedVector2Array(-78, -11, 78, -11, 78, 11, 0, 11, -78, 11, -77.99999, -0.07937622)
+
+[node name="Forma" type="CollisionShape2D" parent="Obstaculo3" unique_id=1593807735]
+light_mask = 3
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_6u4tv")
+
+[node name="Area2D" type="Area2D" parent="Obstaculo3" unique_id=788160024]
+collision_layer = 0
+collision_mask = 2
+
+[node name="Salvado" type="CollisionShape2D" parent="Obstaculo3/Area2D" unique_id=68874706]
+position = Vector2(-129.5, -0.5)
+shape = SubResource("RectangleShape2D_hh15x")
+
+[node name="ColorRect" type="ColorRect" parent="Obstaculo3/Area2D" unique_id=2115892983]
+offset_left = -263.0
+offset_top = -14.0
+offset_right = -12.0
+offset_bottom = 14.0
+color = Color(0.101960786, 0.16078432, 0.23137255, 1)
+
+[node name="Obstaculo4" type="StaticBody2D" parent="." unique_id=584589615]
+position = Vector2(314, 324)
+collision_mask = 0
+
+[node name="Dibujo" type="Polygon2D" parent="Obstaculo4" unique_id=33580638]
+position = Vector2(1.1444092e-05, -1.0000105)
+scale = Vector2(0.15384628, 1.272728)
+color = Color(0.31, 0.43, 0.55, 1)
+polygon = PackedVector2Array(-78, -11, 8.373535, -11, 78, -11, 78, 11, 0, 11, -78, 11, -77.99999, -0.07937622)
+
+[node name="Forma" type="CollisionShape2D" parent="Obstaculo4" unique_id=1110962645]
+light_mask = 3
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_6u4tv")
+
+[node name="Area2D" type="Area2D" parent="Obstaculo4" unique_id=2070366493]
+collision_layer = 0
+collision_mask = 2
+
+[node name="Salvado" type="CollisionShape2D" parent="Obstaculo4/Area2D" unique_id=944960438]
+position = Vector2(-129.5, -0.5)
+shape = SubResource("RectangleShape2D_hh15x")
+
+[node name="ColorRect" type="ColorRect" parent="Obstaculo4/Area2D" unique_id=1795049706]
+offset_left = -263.0
+offset_top = -14.0
+offset_right = -12.0
+offset_bottom = 14.0
+color = Color(0.101960786, 0.16078432, 0.23137255, 1)
+
+[node name="Obstaculo5" type="StaticBody2D" parent="." unique_id=1021237425]
+position = Vector2(464, 408)
+collision_mask = 0
+
+[node name="Dibujo" type="Polygon2D" parent="Obstaculo5" unique_id=1709613072]
+position = Vector2(1.1444092e-05, 0.9999995)
+scale = Vector2(0.15384628, 1.2727265)
+color = Color(0.31, 0.43, 0.55, 1)
+polygon = PackedVector2Array(-78, -11, 78, -11, 78, 11, 0, 11, -78, 11, -77.99999, -0.07937622)
+
+[node name="Forma" type="CollisionShape2D" parent="Obstaculo5" unique_id=1708560449]
+light_mask = 3
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_6u4tv")
+
+[node name="Area2D" type="Area2D" parent="Obstaculo5" unique_id=1284406867]
+collision_layer = 0
+collision_mask = 2
+
+[node name="Salvado" type="CollisionShape2D" parent="Obstaculo5/Area2D" unique_id=785750332]
+position = Vector2(-129.5, -0.5)
+shape = SubResource("RectangleShape2D_hh15x")
+
+[node name="ColorRect" type="ColorRect" parent="Obstaculo5/Area2D" unique_id=1876488523]
+offset_left = -263.0
+offset_top = -14.0
+offset_right = -12.0
+offset_bottom = 14.0
+color = Color(0.101960786, 0.16078432, 0.23137255, 1)
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1207627961]
+offset_left = 31.0
+offset_right = 654.0
+offset_bottom = 137.0
+color = Color(0.09019608, 0.09803922, 0.09019608, 1)
+
+[node name="ColorRect" type="ColorRect" parent="ColorRect" unique_id=280363592]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 479.0
+offset_right = 626.0
+offset_bottom = 616.0
+color = Color(0.09019608, 0.09803922, 0.09019608, 1)
+
+[node name="Derrota" type="Label" parent="." unique_id=1080388714]
+offset_left = 421.0
+offset_top = 83.0
+offset_right = 515.0
+offset_bottom = 132.0
+text = "
+"
+
 [connection signal="body_entered" from="Sensor" to="." method="_on_sensor_body_entered"]
 [connection signal="body_entered" from="Salida" to="." method="_on_salida_body_entered"]
+[connection signal="body_entered" from="Dron/Vision" to="." method="_on_vision_body_entered"]
+[connection signal="body_entered" from="Obstaculo2/Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Obstaculo2/Area2D" to="." method="_on_area_2d_body_exited"]
+[connection signal="body_entered" from="Obstaculo3/Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Obstaculo3/Area2D" to="." method="_on_area_2d_body_exited"]
+[connection signal="body_entered" from="Obstaculo4/Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Obstaculo4/Area2D" to="." method="_on_area_2d_body_exited"]
+[connection signal="body_entered" from="Obstaculo5/Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Obstaculo5/Area2D" to="." method="_on_area_2d_body_exited"]
